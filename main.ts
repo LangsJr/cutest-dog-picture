@@ -29,8 +29,8 @@ if (bytes.length < 33 || !bytes.subarray(0, 8).equals(PNG_SIGNATURE)) {
 if (bytes.subarray(12, 16).toString("ascii") !== "IHDR") {
   throw new Error("dog.png has no IHDR chunk");
 }
-// A whole PNG ends with the IEND chunk.
-if (bytes.subarray(bytes.length - 12).toString("ascii") !== "IEND") {
+// A whole PNG ends with the IEND chunk: 4 length bytes (0), "IEND", 4 CRC bytes.
+if (bytes.subarray(bytes.length - 8, bytes.length - 4).toString("ascii") !== "IEND") {
   throw new Error("dog.png is truncated: no IEND chunk");
 }
 const width = bytes.readUInt32BE(16);
